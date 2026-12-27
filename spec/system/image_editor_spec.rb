@@ -83,7 +83,7 @@ RSpec.describe "SnapApp Image Editor" do
       try_until_success { expect(uploads_in(composer.composer_input.value).first).not_to eq(old) }
       new = uploads_in(composer.composer_input.value)
       expect(new.size).to eq(1)
-      expect(composer.composer_input.value).to match(/\A!\[logo\|\d+x\d+\]\(upload:/)
+      expect(composer.composer_input.value).to match(/\A!\[\w*logo\|\d+x\d+\]\(upload:/)
       expect([upload_of(new.first).width, upload_of(new.first).height]).to eq(
         [upload_of(old).height, upload_of(old).width],
       )

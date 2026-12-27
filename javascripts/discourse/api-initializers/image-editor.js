@@ -92,14 +92,20 @@ export default apiInitializer((api) => {
       }
 
       const kept = ["image/jpeg", "image/webp"].includes(picture.type);
+      let uploaded;
       await window.SnapAppAnnotate.annotate(picture, {
         licenseKey: settings.license_key || undefined,
         tools: settings.tools.split("|").filter(Boolean),
         theme: isDark() ? "dark" : "light",
         output: { type: kept ? picture.type : "image/png", quality: 0.92 },
         // The editor waits for this and stays open with everything in it when the upload fails.
-        onSave: async ({ blob }) => replace(await upload(blob, name)),
+        onSave: async ({ blob }) => (uploaded = await upload(blob, name)),
       });
+
+      // Only now: the browser refuses changes to the page behind the editor for as long as it is open.
+      if (uploaded) {
+        replace(uploaded);
+      }
     } finally {
       busy = false;
     }
@@ -150,7 +156,7 @@ export default apiInitializer((api) => {
       const { doc, tr } = view.state;
       const node = doc.nodeAt(position);
       if (node?.attrs.originalSrc !== originalSrc) {
-        throw new Error("The image is no longer in the post");
+        return;
       }
       view.dispatch(
         tr.setNodeMarkup(position, null, {

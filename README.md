@@ -42,6 +42,6 @@ If your uploads are kept on S3 or another server, that server has to allow your 
 
 ## License
 
-Free for any forum, with a small SnapApp mark in the corner of the editor, never on the picture. A license key removes the mark: [$199 once](https://snapapp.im/annotate?utm_source=discourse#license) for one forum, any number of members. The text is in [LICENSE.md](LICENSE.md).
+Free for any forum, with a small SnapApp mark in the corner of the editor, never on the picture. A license key removes the mark: [$199 once](https://snapapp.im/annotate?utm_source=discourse#license) for one forum, any number of members. The code of this component is MIT, the editor has [its own license](LICENSE-EDITOR.md).
 
 The editor is [SnapApp Annotate](https://github.com/founden-bot/snapapp-annotate). We make both. Something not working? [Open an issue](https://github.com/founden-bot/discourse-image-editor/issues).

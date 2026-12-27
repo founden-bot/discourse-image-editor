@@ -1,6 +1,7 @@
 .d-editor-preview .button-wrapper .snapapp-edit-image {
   display: inline-flex;
   align-items: center;
+  white-space: nowrap;
   gap: 0.35em;
   margin-left: 0.5em;
   color: var(--tertiary);
