@@ -15,7 +15,7 @@ For Discourse 2026.7 and later. It is tested every week on the latest Discourse 
 ## Use
 
 - **Markdown editor:** each picture in the preview has **Edit image** under it.
-- **Rich text editor:** click a picture, then **Edit image** in its corner.
+- **Rich text editor:** click a picture, then the pencil in the row of buttons on it.
 
 Press **Done** and the new picture is uploaded and put in the post. Its size in the post is updated, its description and scale stay.
 

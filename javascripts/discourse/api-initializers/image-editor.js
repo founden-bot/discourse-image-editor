@@ -12,6 +12,8 @@ import { i18n } from "discourse-i18n";
 
 const EDITABLE = /^upload:\/\/[^\s]+\.(png|jpe?g|webp|avif|heic|heif)$/i;
 const BUTTON = "snapapp-edit-image";
+const IMAGE_TOOLBAR =
+  '[data-identifier="composer-image-toolbar"] .fk-d-menu__inner-content';
 
 export default apiInitializer((api) => {
   const appEvents = api.container.lookup("service:app-events");
@@ -148,7 +150,7 @@ export default apiInitializer((api) => {
     isEditable
   );
 
-  // The rich text editor: a button on the selected image.
+  // The rich text editor: a button in the toolbar Discourse shows on the selected image.
   function editInRichEditor(view, position) {
     const { originalSrc, alt } = view.state.doc.nodeAt(position).attrs;
 
@@ -174,10 +176,10 @@ export default apiInitializer((api) => {
     const label = i18n(themePrefix("edit_image"));
     const button = document.createElement("button");
     button.type = "button";
-    button.className = `btn btn-default ${BUTTON} --on-image`;
+    button.className = `btn btn-icon no-text toolbar__button ${BUTTON}`;
     button.title = label;
     button.setAttribute("aria-label", label);
-    button.append(iconElement("pencil"), label);
+    button.append(iconElement("pencil"));
     return button;
   }
 
@@ -187,6 +189,15 @@ export default apiInitializer((api) => {
         view() {
           const button = richEditorButton();
           let current;
+
+          // Discourse draws its toolbar a moment after the image is selected.
+          const drawn = new MutationObserver(place);
+          function place() {
+            const toolbar = current?.node.querySelector(IMAGE_TOOLBAR);
+            if (toolbar && button.parentNode !== toolbar) {
+              toolbar.append(button);
+            }
+          }
 
           // Keeps the image selected while the button is pressed.
           button.addEventListener("mousedown", (event) => {
@@ -209,17 +220,21 @@ export default apiInitializer((api) => {
                 view.editable &&
                 isEditable(node.attrs.originalSrc);
 
+              drawn.disconnect();
               if (!fits) {
+                current = undefined;
                 button.remove();
                 return;
               }
-              current = { view, position: selection.from };
-              const place = view.nodeDOM(selection.from);
-              if (button.parentNode !== place) {
-                place.append(button);
-              }
+              const position = selection.from;
+              current = { view, position, node: view.nodeDOM(position) };
+              place();
+              drawn.observe(current.node, { childList: true, subtree: true });
             },
-            destroy: () => button.remove(),
+            destroy() {
+              drawn.disconnect();
+              button.remove();
+            },
           };
         },
       });

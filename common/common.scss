@@ -15,15 +15,3 @@
     color: var(--tertiary-hover);
   }
 }
-
-.composer-image-node {
-  position: relative;
-
-  .snapapp-edit-image.--on-image {
-    position: absolute;
-    right: 8px;
-    bottom: 8px;
-    z-index: 1;
-    box-shadow: var(--shadow-dropdown);
-  }
-}
