@@ -1,0 +1,12 @@
+{
+  "name": "SnapApp Image Editor",
+  "component": true,
+  "authors": "SnapApp",
+  "about_url": "https://snapapp.im/annotate/discourse",
+  "license_url": "https://github.com/founden-bot/discourse-image-editor/blob/main/LICENSE.md",
+  "theme_version": "1.0.0",
+  "minimum_discourse_version": "2026.7.0",
+  "assets": {
+    "snapapp-annotate": "assets/snapapp-annotate.js"
+  }
+}

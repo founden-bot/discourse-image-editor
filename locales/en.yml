@@ -1,0 +1,5 @@
+en:
+  theme_metadata:
+    description: "Mark up, crop, rotate and redact images in the composer."
+  edit_image: "Edit image"
+  cannot_open: "This image could not be opened for editing. If your images are on another server, that server has to allow this site to read them (CORS)."

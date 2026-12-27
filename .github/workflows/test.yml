@@ -1,0 +1,19 @@
+name: Tests on Discourse
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 5 * * 1"
+
+jobs:
+  latest:
+    uses: discourse/.github/.github/workflows/discourse-theme.yml@v1
+    with:
+      skip_linting: true
+  stable:
+    uses: discourse/.github/.github/workflows/discourse-theme.yml@v1
+    with:
+      skip_linting: true
+      core_ref: stable

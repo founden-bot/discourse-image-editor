@@ -1,0 +1,7 @@
+license_key:
+  default: ""
+  description: "Optional. A license key removes the SnapApp mark from the editor. Get one at https://snapapp.im/annotate#license"
+tools:
+  type: list
+  default: "arrow|line|box|ellipse|pen|highlight|text|step|redact|spotlight|crop"
+  description: "The tools the editor offers, in this order: arrow, line, box, ellipse, pen, highlight, text, step (numbers), redact (cover private details), spotlight, crop (also rotate and flip)."

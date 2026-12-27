@@ -1,0 +1,28 @@
+.d-editor-preview .button-wrapper .snapapp-edit-image {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  margin-left: 0.5em;
+  color: var(--tertiary);
+  cursor: pointer;
+
+  .d-icon {
+    pointer-events: none;
+  }
+
+  &:hover {
+    color: var(--tertiary-hover);
+  }
+}
+
+.composer-image-node {
+  position: relative;
+
+  .snapapp-edit-image.--on-image {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    z-index: 1;
+    box-shadow: var(--shadow-dropdown);
+  }
+}
