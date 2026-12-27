@@ -4,6 +4,8 @@ Your members mark up a screenshot inside the composer: arrows, boxes, text and n
 
 Works in the Markdown editor and in the rich text editor, on computers and phones.
 
+![On a phone: the pencil in the row of buttons on a selected picture, and the editor it opens](docs/phone.jpg)
+
 ## Install
 
 1. In your admin, open **Appearance**, then **Themes and components**, then **Install** and **From a git repository**.
