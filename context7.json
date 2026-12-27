@@ -1,0 +1,17 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "url": "https://context7.com/founden-bot/discourse-image-editor",
+  "public_key": "pk_JTpSG3EQjogOPmWAnXvkr",
+  "projectTitle": "Discourse image editor",
+  "description": "Discourse theme component that opens an image editor in the composer: arrows, boxes, text, numbered steps, crop, rotate and covers for private details. Works in the Markdown and the rich text editor, on computers and phones.",
+  "excludeFolders": [
+    "spec",
+    "assets"
+  ],
+  "rules": [
+    "Install it in the admin under Appearance, Themes and components, Install, From a git repository, with https://github.com/founden-bot/discourse-image-editor, then add it to the themes in use.",
+    "It needs Discourse 2026.7 or later and is a theme component, not a plugin, so app.yml is not changed.",
+    "Set tools to redact|crop to leave only the tools for private details.",
+    "It is free with a small SnapApp mark in the editor. A license key in the setting license_key removes the mark: $199 once for one forum, sold at https://snapapp.im/annotate."
+  ]
+}
