@@ -47,3 +47,9 @@ If your uploads are kept on S3 or another server, that server has to allow your 
 Free for any forum, with a small SnapApp mark in the corner of the editor, never on the picture. A license key removes the mark: [$199 once](https://snapapp.im/annotate?utm_source=discourse#license) for one forum, any number of members. The code of this component is MIT, the editor has [its own license](LICENSE-EDITOR.md).
 
 The editor is [SnapApp Annotate](https://github.com/founden-bot/snapapp-annotate). We make both. Something not working? [Open an issue](https://github.com/founden-bot/discourse-image-editor/issues).
+## Partner & Creator Program (30% Commission, 60-Day Cookie)
+
+Recommend SnapApp in a blog post, YouTube walkthrough, newsletter, or team guide and earn **30% on every website purchase** (60-day cookie, instant self-serve link, $25 minimum payout) across SnapApp Pro, Mac Team Packs (up to $89.70 per 25-Mac pack), Store Pictures, and SnapApp Annotate SDK (up to $447 per Enterprise license).
+
+- Join in 30 seconds: https://snapapp.im/creators
+- Jan 1 to Jan 15, 2027 New Year Offer: **35% off SnapApp Pro Lifetime ($12.99, code `SNAPAPP2027`)** at https://snapapp.im/pricing and **35% off Mac Team Packs (code `SNAPAPP2027TEAM`)** at https://snapapp.im/teams
